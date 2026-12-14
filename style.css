@@ -525,24 +525,6 @@ html.mode-switching *::after {
     animation:  none !important;
 }
 
-/* ------------------------ Footer ------------------------ */
-
-.footer {
-    text-align: center;
-    padding: 8px;
-    background: var(--bg);
-    font-size: 11px;
-    color: var(--muted);
-    z-index: 0;
-}
-.footer i.fa-heart {
-    color: var(--red);
-}
-.footer i {
-    vertical-align: middle;
-}
-
-
 /* ------------------------ Files Bar ------------------------ */
 
 .files-bar {
