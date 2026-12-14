@@ -130,3 +130,10 @@ Flowcharts are saved the same way code files are: up to 7 charts, autosaved to y
 ## Issue Report
 Clicking the 'Report an issue' button brings you to the report page. Fill out the details (it'll automatically detect the last JavaScript error and the last error output in the console, so you don't have to paste them). Then, you have two choices. Either open a GitHub Issues form with the same info or submit it directly from the website.
 If there are any issues that are not reportable using the Issue Report feature, email [ascoder1248@gmail.com](mailto:ascoder1248@gmail.com).
+
+## License
+Copyright (C) 2026 Aryan Singhal
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the [LICENSE](LICENSE) file for details.
+
+The guided tours use [Intro.js](https://introjs.com/) (AGPL-3.0 License).
