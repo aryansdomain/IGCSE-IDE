@@ -254,3 +254,17 @@ html.mode-switching *::after {
     margin-top: 24px;
     gap: 12px;
 }
+
+/* terms and privacy note under the buttons */
+.legal-note {
+    margin: -8px 20px 20px 0;
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+}
+.legal-note a {
+    color: var(--muted);
+}
+.legal-note a:hover {
+    color: var(--text);
+}
