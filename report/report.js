@@ -3,7 +3,7 @@ const { REPORT_KEY }   = await import('../shared/openReport.js');
 
 // API vars
 const GH_OWNER   = 'aryansdomain';
-const GH_REPO    = 'IGCSE-Pseudocode-IDE';
+const GH_REPO    = 'IGCSE-IDE';
 const WORKER_URL = 'https://api.igcse-ide.com';
 
 (function init() {

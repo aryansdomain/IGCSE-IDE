@@ -17,7 +17,7 @@
     ],
     "vars": {
         "GITHUB_OWNER": "aryansdomain",
-        "GITHUB_REPO": "IGCSE-Pseudocode-IDE",
+        "GITHUB_REPO": "IGCSE-IDE",
         "ALLOWED_ORIGINS": "https://www.igcse-ide.com,https://igcse-ide.com,http://127.0.0.1:5500,http://127.0.0.1:5501"
     }
 }
