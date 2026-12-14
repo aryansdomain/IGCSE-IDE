@@ -1,10 +1,10 @@
 # IGCSE Pseudocode IDE
 
 The IGCSE Pseudocode IDE is an IDE specifically for the Pseudocode taught in IGCSE Computer Science. It runs in-browser, and features an editor, console, and additional features that help students practice their code-writing skills and real-world computer literacy. It can be accessed at <https://igcse-ide.com>.
-The IDE is open-source, free-to-use, has no ads, and never collects your personal information without your consent.
+The IDE is open-source, free-to-use and has no ads.
 
 ## Language
-Following are some guidelines that the interpreter uses, that do not directly follow from reading the [official rules](https://igcse-ide.com/code/code.pdf).
+Following are some guidelines that the interpreter uses, that do not directly follow from reading the [official rules](https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf#page=35).
 * Scopes
     * Sub-scopes can be created inside procedures and functions, not in loops and conditionals.
     * Constants can only be declared in the global scope, not in sub-scopes.
@@ -105,7 +105,7 @@ The editor supports multiple files, each able to store separate code. A maximum 
 File extensions can either be `.psc` (pseudocode) or `.txt` (plain text), with names up to 16 characters. The regular undo/redo commands can be used to recover deleted files, in addition to changing the code in each file. The files can also be renamed by clicking `return` when focused on the files.
 
 ## Flowcharts
-The Flowcharts page (linked from the top bar) is a separate editor for creating another part of the IGCSE syllabus, built on [LogicFlow](https://logic-flow.cn/en/) (MIT License). A trace table alongside the canvas fills itself in as the flowchart runs.
+The Flowcharts page (linked from the top bar) is a separate editor for creating another part of the IGCSE syllabus, built on [LogicFlow](https://logic-flow.cn/en/) (Apache-2.0 License). A trace table alongside the canvas fills itself in as the flowchart runs.
 
 ### Shapes
 * __Terminator__ (rounded box): marks the start and end of the flowchart. Exactly one must say `START` and have exactly one outgoing edge and no incoming edges; at least one must say `STOP` (or `END`) and have no outgoing edges.

@@ -358,7 +358,7 @@ UI.clearBtn.addEventListener('click', () => {
 
 // info button
 UI.infoBtn.addEventListener('click', () => {
-    window.open('code.pdf', '_blank', 'noopener');
+    window.open('https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf#page=35', '_blank', 'noopener');
 });
 
 // signal that UI is ready
