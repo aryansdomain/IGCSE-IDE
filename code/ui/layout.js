@@ -30,11 +30,6 @@ export function initLayout({
 
         try { localStorage.setItem(STORAGE_KEY, layout); } catch {}
         updateLayoutButton();
-
-        // track layout change analytics
-        try {
-            window.layout_changed && window.layout_changed({ layout_changed_to: layout });
-        } catch {}
     }
 
     // init

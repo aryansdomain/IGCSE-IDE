@@ -179,10 +179,6 @@ export function addArrayColumn(name) {
     updateColButtons(varsTable);
     for (let i = 0; i < varsTable.tBodies[0].rows.length; i++) syncNaturalRowHeight(i);
     save();
-
-    try {
-        window.trace_array_sized && window.trace_array_sized({ trace_array_sized_elements: next });
-    } catch {}
 }
 
 // arrays the chart uses but the table holds no elements for, as a message ready to show.

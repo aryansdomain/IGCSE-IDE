@@ -28,11 +28,6 @@ export function initDownload({
             const code = getCode();
             const filename = getActiveFileName().replace(/\.psc$/i, '.txt'); // download .psc as .txt
             await saveTextAsFile(filename, code);
-
-            // track code download analytics
-            try {
-                window.code_downloaded && window.code_downloaded({ code_downloaded_size: code.length });
-            } catch {}
         } catch (err) {
             consoleOutput.lnerrln('Failed to download console content: ' + err + '. Please reload the page or report this issue.');
             consoleOutput.writePrompt();
@@ -45,11 +40,6 @@ export function initDownload({
             const text = getConsoleText();
             const filename = `console.txt`;
             await saveTextAsFile(filename, text);
-
-            // track console download analytics
-            try {
-                window.console_downloaded && window.console_downloaded({ console_downloaded_size: text.length });
-            } catch {}
         } catch (err) {
             consoleOutput.lnerrln('Failed to download console content: ' + err + '. Please reload the page or report this issue.');
             consoleOutput.writePrompt();

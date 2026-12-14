@@ -8,13 +8,6 @@ export function initUpload({ uploadBtn, fileInput, setCode, consoleOutput }) {
         const text = await file.text();
         setCode(text);
 
-        // track upload analytics
-        try {
-            window.code_uploaded && window.code_uploaded({
-                code_uploaded_size: text.length
-            });
-        } catch {}
-
         // reset file input so same file can be selected again
         event.target.value = '';
     };

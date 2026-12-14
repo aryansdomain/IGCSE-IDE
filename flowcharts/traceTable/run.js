@@ -259,23 +259,11 @@ export function beginRun(result) {
     // reject unusable arrays before the run rather than letting them fail as pseudocode.
     // the table stays up so the sizes/cells can be corrected
     if (hasArrays) {
-        // refusals here are validation failures too, reported by slug like the rest
-        const refuse = (reason) => {
-            try {
-                window.flowchart_error && window.flowchart_error({
-                    flowchart_error_stage:  'validation',
-                    flowchart_error_type:   'ArrayError',
-                    flowchart_error_reason: reason
-                });
-            } catch {}
-            return false;
-        };
-
         const unsized = checkArraySizes(arrays);
-        if (unsized) { showRunNotice(unsized, true); return refuse('array_not_sized'); }
+        if (unsized) { showRunNotice(unsized, true); return false; }
 
         const bad = checkArrayValues();
-        if (bad) { showRunNotice(bad, true); return refuse('array_bad_value'); }
+        if (bad) { showRunNotice(bad, true); return false; }
     }
 
     runRowIndex  = 0;

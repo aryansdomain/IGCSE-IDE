@@ -1,6 +1,6 @@
 // Orchestrator + owner of the injected DOM refs/constants (set once by initTraceTable;
 // the sibling modules import these live bindings). Wires the buttons and exposes the API.
-import { varsTable, outputTable, colId, addRow, clearRows, clearAllRows, syncNaturalRowHeight, updateAddBtn, updateRemoveRowBtns, fit } from './table.js';
+import { varsTable, addRow, clearRows, clearAllRows, syncNaturalRowHeight, updateAddBtn, updateRemoveRowBtns, fit } from './table.js';
 import { getArraySpecs }                                                  from './arrays.js';
 import { save, load, clear }                                              from './storage.js';
 import { makeTable, showError, beginRun, setVar, startIterationNode, endIterationNode, setOutput, focusInput, finishRun,
@@ -31,15 +31,6 @@ export function initTraceTable(opts) {
                 clearRows(isFirstRowPrefilled() ? 1 : 0);
                 for (let i = 0; i < varsTable.tBodies[0].rows.length; i++) syncNaturalRowHeight(i);
                 save();
-
-                try {
-                    const cols = [...varsTable.tHead.rows[0].cells].map(th => colId(th));
-                    window.trace_table_made && window.trace_table_made({
-                        trace_table_made_columns:    cols.length,
-                        trace_table_made_arrays:     new Set(cols.map(c => c.match(/^(\w+)\s*\[/)?.[1]?.toLowerCase()).filter(Boolean)).size,
-                        trace_table_made_has_output: !!outputTable
-                    });
-                } catch {}
             } else showError(NOTHING_TO_TRACE); // valid chart, but nothing to put in a table
         } catch (e) {
             // highlight erroring node if there is one, otherwise show error in card

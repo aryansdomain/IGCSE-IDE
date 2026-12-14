@@ -9,13 +9,6 @@ export function initRunCtrl({
     onLoadingChange  = () => {}
 } = {}) {
 
-    // ------------------------ Analytics Vars ------------------------
-
-    let code_ran_method = 'button';
-    let code_ran_runtime = 0; let startTime = 0;
-    let code_ran_size = 0;
-    let code_ran_success = false;
-
     // ------------------------ Runtime State ------------------------
 
     let worker = null;
@@ -49,16 +42,6 @@ export function initRunCtrl({
 
         consoleOutput.ln();
         consoleOutput.writePrompt();
-
-        // record analytics
-        try {
-            window.code_ran && window.code_ran({
-                code_ran_method,
-                code_ran_runtime,
-                code_ran_size,
-                code_ran_success
-            });
-        } catch {}
     }
 
     function outputError(formatted) {
@@ -118,10 +101,6 @@ export function initRunCtrl({
             } else if (type === 'done' || type === 'error') {
                 consoleOutput.ln();
 
-                // set analytics vars
-                code_ran_runtime = performance.now() - startTime;
-                code_ran_success = (type === 'done'); // mark as fail if error
-
                 // output error
                 if (type === 'error') {
                     outputError(e.data.formatted || e.data.error || 'Unknown error');
@@ -133,17 +112,13 @@ export function initRunCtrl({
         };
 
         worker.onerror = (e) => {
-            // set analytics vars
-            code_ran_runtime = performance.now() - startTime;
-            code_ran_success = false;
-
             consoleOutput.lnerrln(`Worker error: ${e.message || e.filename || 'unknown'}`);
             consoleOutput.errln(`Please reload the page, or report this bug.`);
             finishRun(localRunId);
         };
     }
 
-    function run(method = 'button') {
+    function run() {
         if (isRunning) return;
 
         // ensure .txt files cannot run
@@ -157,12 +132,6 @@ export function initRunCtrl({
 
         isRunning = true;
         consoleLocked = true;
-
-        // set analytics vars
-        code_ran_method = method;
-        startTime = performance.now(); code_ran_runtime = 0;
-        code_ran_size = getCode().length;
-        code_ran_success = false;
         alreadyOutput = false;
 
         // make worker
@@ -188,10 +157,6 @@ export function initRunCtrl({
         // stop worker
         try { worker.terminate(); } catch {}
         worker = null;
-
-        // set analytics vars
-        code_ran_runtime = performance.now() - startTime;
-        code_ran_success = false;
 
         finishRun(runId);
     }

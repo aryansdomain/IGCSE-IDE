@@ -80,12 +80,7 @@ export function initFont({
         }
     });
 
-    let originalSize = size;
-    let sizeChangeTimeout = null;
-
     function setFontSize(n) {
-        const oldSize = size;
-
         size = clamp(Number(n) || defaultSize, min, max);
         applySize(size);
         saveFont(size, family);
@@ -94,41 +89,14 @@ export function initFont({
         if (sizeInput)   sizeInput.value         = String(size);
         if (sizeValueEl) sizeValueEl.textContent = String(size);
 
-        // track font size change analytics
-        if (oldSize !== size) {
-            if (sizeChangeTimeout) clearTimeout(sizeChangeTimeout); // clear existing timeout
-
-            // set timeout to track after user stops dragging
-            sizeChangeTimeout = setTimeout(() => {
-                window.font_size_changed && window.font_size_changed({
-                    font_size_changed_from: originalSize,
-                    font_size_changed_to: size
-                });
-
-                originalSize = size;
-                sizeChangeTimeout = null;
-            }, 2000); // delay after user stops dragging
-        }
-
         return size;
     }
 
     function setFontFamily(f) {
-        const oldFamily = family;
         family = String(f || defaultFamily);
         applyFamily(family);
         saveFont(size, family);
         if (familySelect) familySelect.value = family;
-
-        // track font family change analytics
-        if (oldFamily !== family) {
-            try {
-                window.font_family_changed && window.font_family_changed({
-                    font_family_changed_from: oldFamily,
-                    font_family_changed_to: family
-                });
-            } catch {}
-        }
 
         return family;
     }

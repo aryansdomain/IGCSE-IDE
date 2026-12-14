@@ -1,12 +1,5 @@
 export function initRunCtrl({ traceRun, highlightNode, clearHighlight, showError = () => {}, onStateChange = () => {}, workerPath = '../code/runtime/runner.js' } = {}) {
 
-    // ------------------------ Analytics Vars ------------------------
-
-    let flowchart_ran_method = 'button';
-    let flowchart_ran_runtime = 0; let startTime = 0;
-    let flowchart_ran_size = 0;
-    let flowchart_ran_success = false;
-
     // ------------------------ Runtime State ------------------------
 
     let worker = null;
@@ -22,16 +15,6 @@ export function initRunCtrl({ traceRun, highlightNode, clearHighlight, showError
 
         try { worker && worker.terminate(); } catch {}
         worker = null;
-
-        // record analytics
-        try {
-            window.flowchart_ran && window.flowchart_ran({
-                flowchart_ran_method,
-                flowchart_ran_runtime,
-                flowchart_ran_size,
-                flowchart_ran_success
-            });
-        } catch {}
     }
 
     // process execution results
@@ -64,28 +47,11 @@ export function initRunCtrl({ traceRun, highlightNode, clearHighlight, showError
                 }
 
                 case 'done':
-                    // set analytics vars
-                    flowchart_ran_runtime = performance.now() - startTime;
-                    flowchart_ran_success = true;
-
                     finishRun(localRunId);
                     break;
 
                 case 'error': {
                     const text = msg.formatted || msg.error || 'Error';
-
-                    // set analytics vars
-                    flowchart_ran_runtime = performance.now() - startTime;
-                    flowchart_ran_success = false;
-
-                    // only the error type is reported: the message quotes the student's own chart
-                    try {
-                        window.flowchart_error && window.flowchart_error({
-                            flowchart_error_stage:  'runtime',
-                            flowchart_error_type:   msg.errorType || 'Error',
-                            flowchart_error_reason: ''
-                        });
-                    } catch {}
 
                     // highlight the node with the error, or report it on the card when the
                     // error belongs to no node (e.g. thrown while seeding the arrays)
@@ -106,15 +72,9 @@ export function initRunCtrl({ traceRun, highlightNode, clearHighlight, showError
 
     // ------------------------ Run/Stop ------------------------
 
-    function run(graph, arraySpecs, method = 'button') {
+    function run(graph, arraySpecs) {
         if (isRunning) return;
         clearHighlight();
-
-        // set analytics vars
-        flowchart_ran_method  = method;
-        flowchart_ran_size    = graph.nodes.length;
-        flowchart_ran_success = false;
-        startTime = performance.now();
 
         isRunning = true;
         const newRunId = ++runId;

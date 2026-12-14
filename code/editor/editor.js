@@ -30,16 +30,7 @@ export function initEditor({
     }
 
     function formatCode() {
-        const before = getCode();
-        const after  = format(before, getTabSize());
-        setCode(after);
-
-        try {
-            window.code_formatted && window.code_formatted({
-                code_formatted_old_size: before.length,
-                code_formatted_new_size: after.length
-            });
-        } catch {}
+        setCode(format(getCode(), getTabSize()));
     }
 
     // override backspace command

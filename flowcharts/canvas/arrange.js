@@ -5,16 +5,9 @@ const STUB = 35; // pixels to extend outside node before turning
 
 export function initArrange({ arrangeBtn, lf, resize, save }) {
     arrangeBtn.addEventListener('click', () => {
-        const moved = arrange(lf);
+        arrange(lf);
         resize();
         save();
-
-        try {
-            window.flowchart_arranged && window.flowchart_arranged({
-                flowchart_arranged_size:  lf.graphModel.nodes.length,
-                flowchart_arranged_moved: moved
-            });
-        } catch {}
     });
 }
 

@@ -95,26 +95,11 @@ export function initThemeCtrl({
         if (lineNumColor) document.documentElement.style.setProperty('--line-num-color', lineNumColor);
     }
 
-    function setTheme(name, skipAnalytics = false) {
+    function setTheme(name) {
         name = toBare(name);
-        const previousTheme = getTheme();
-        const previousInfo = themeInfo(previousTheme);
-        const newInfo = themeInfo(name);
 
         editor.setTheme(`ace/theme/${name}`);
         localStorage.setItem(STORAGE_KEY, name);
-
-        // track theme change analytics
-        if (!skipAnalytics && previousInfo.ok && newInfo.ok && previousTheme !== name) {
-            try {
-                window.theme_changed && window.theme_changed({
-                    theme_changed_from: previousTheme,
-                    theme_changed_from_mode: previousInfo.kind,
-                    theme_changed_to: getTheme(),
-                    theme_changed_to_mode: newInfo.kind
-                });
-            } catch {}
-        }
 
         // update dropdown
         editorThemeSelect.value = 'ace/theme/' + toBare(getTheme());
@@ -136,8 +121,8 @@ export function initThemeCtrl({
 
     // init
     const savedTheme = localStorage.getItem(STORAGE_KEY);
-    if (savedTheme && themeInfo(savedTheme).ok) setTheme(savedTheme, true);
-    else                                        setTheme(getTheme(), true);
+    if (savedTheme && themeInfo(savedTheme).ok) setTheme(savedTheme);
+    else                                        setTheme(getTheme());
 
     updateConsoleTheme();
     editorThemeSelect.value = 'ace/theme/' + toBare(getTheme());

@@ -24,7 +24,7 @@ export function initModeCtrl({
         modeBtn.title = light ? 'Switch to dark mode' : 'Switch to light mode';
     }
 
-    function setMode(mode, skipAnalytics = false) {
+    function setMode(mode) {
         // disable transitions
         document.documentElement.classList.add('mode-switching');
 
@@ -41,16 +41,6 @@ export function initModeCtrl({
 
         // enable transitions
         setTimeout(() => document.documentElement.classList.remove('mode-switching'), 50);
-
-        // track mode change analytics
-        if (!skipAnalytics) {
-            try {
-                window.mode_toggled && window.mode_toggled({
-                    mode_toggled_to: mode,
-                    mode_toggled_page: page
-                });
-            } catch {}
-        }
     }
 
     // init mode and apply
@@ -61,7 +51,7 @@ export function initModeCtrl({
         initial = prefersDark ? 'dark' : defaultMode;
     }
 
-    setMode(initial, true); // skip analytics during initialization
+    setMode(initial);
     setIcons();
 
     // click button to toggle mode
@@ -87,7 +77,7 @@ export function initModeCtrl({
     // sync mode across pages
     window.addEventListener('storage', (e) => {
         if (e.key !== STORAGE_KEY || !e.newValue) return;
-        setMode(e.newValue, true);
+        setMode(e.newValue);
         setIcons();
     });
 

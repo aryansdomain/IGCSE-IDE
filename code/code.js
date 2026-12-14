@@ -52,16 +52,7 @@ document.fonts?.ready?.then(() => {
 
 // format functionality
 UI.formatBtn?.addEventListener('click', () => {
-    const before = editor.getCode();
-    const after  = format(before, editor.getTabSize());
-    editor.setCode(after);
-
-    try {
-        window.code_formatted && window.code_formatted({
-            code_formatted_old_size: before.length,
-            code_formatted_new_size: after.length
-        });
-    } catch {}
+    editor.setCode(format(editor.getCode(), editor.getTabSize()));
 });
 
 // spacing controls

@@ -32,9 +32,6 @@ export function initCopy({ consoleCopyBtn, editorCopyBtn, getCode, getConsoleTex
 
         // show success checkmark
         showCopySuccess(consoleCopyBtn);
-
-        // track copy analytics
-        window.console_copied && window.console_copied({ console_copied_size: text.length });
     };
 
     // copy editor content
@@ -44,9 +41,6 @@ export function initCopy({ consoleCopyBtn, editorCopyBtn, getCode, getConsoleTex
 
         // show success checkmark
         showCopySuccess(editorCopyBtn);
-
-        // track copy analytics
-        window.code_copied && window.code_copied({ code_copied_size: code.length });
     };
 
     // wire buttons

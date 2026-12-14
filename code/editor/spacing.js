@@ -20,22 +20,6 @@ export function initSpacing({ aceEditor, slider, valueEl, infoEl, tickSelector =
         if (infoEl)   infoEl.textContent = `Tab Spaces: ${newSize}`;
         aceEditor.renderer.updateFull();
 
-        // track tab spaces change analytics
-        if (oldSize !== newSize) {
-            if (tabSpacesChangeTimeout) clearTimeout(tabSpacesChangeTimeout); // clear existing timeout
-
-            // set timeout to track after user stops dragging
-            tabSpacesChangeTimeout = setTimeout(() => {
-                window.tab_spaces_changed && window.tab_spaces_changed({
-                    tab_spaces_changed_from: originalSpaces,
-                    tab_spaces_changed_to: newSize
-                });
-
-                originalSpaces = newSize;
-                tabSpacesChangeTimeout = null;
-            }, 2000); // delay after user stops dragging
-        }
-
         return newSize;
     }
 
@@ -73,9 +57,6 @@ export function initSpacing({ aceEditor, slider, valueEl, infoEl, tickSelector =
         if (um && typeof um.transact === 'function') um.transact(changeSpacing);
         else changeSpacing();
     }
-
-    let tabSpacesChangeTimeout = null;
-    let originalSpaces = getTabSpaces();
 
     // ------------------------ Tab Slider (Settings) ------------------------
 

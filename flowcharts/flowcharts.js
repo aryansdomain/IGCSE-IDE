@@ -114,14 +114,6 @@ UI.runBtn.addEventListener('click', () => {
 
     // if flowchart fails on validation
     const flowchart_error = (e) => {
-        try {
-            window.flowchart_error && window.flowchart_error({
-                flowchart_error_stage:  'validation',
-                flowchart_error_type:   e.type || 'Error',
-                flowchart_error_reason: e.reason || ''
-            });
-        } catch {}
-
         if (e.nodeId) highlightNode(e.nodeId, e.message);
         else traceTable.showError(e.message);
     };
@@ -159,12 +151,6 @@ document.addEventListener('keydown', (e) => {
 // download flowchart as PNG
 UI.downloadBtn.addEventListener('click', async () => {
     await lf.getSnapshot(getActiveName(), { backgroundColor: isLightMode() ? CANVAS_BG.light : CANVAS_BG.dark });
-
-    try {
-        window.flowchart_downloaded && window.flowchart_downloaded({
-            flowchart_downloaded_size: getGraphData().nodes.length
-        });
-    } catch {}
 });
 
 // show/hide trace table
