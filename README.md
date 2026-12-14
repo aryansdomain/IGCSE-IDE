@@ -1,6 +1,6 @@
-# IGCSE Pseudocode IDE
+# IGCSE IDE
 
-The IGCSE Pseudocode IDE is an IDE specifically for the Pseudocode taught in IGCSE Computer Science. It runs in-browser, and features an editor, console, and additional features that help students practice their code-writing skills and real-world computer literacy. It can be accessed at <https://igcse-ide.com>.
+The IGCSE IDE is an IDE specifically for the pseudocode and flowcharts taught in IGCSE Computer Science. It runs in-browser, and features a code editor and console, a flowchart editor with a trace table that fills itself in, and additional features that help students practice their programming skills and real-world computer literacy. It can be accessed at <https://igcse-ide.com>.
 The IDE is open-source, free-to-use and has no ads.
 
 ## Language
@@ -53,7 +53,7 @@ Following are some guidelines that the interpreter uses, that do not directly fo
 * Other
     * The assignment arrow can either be `<-`, `<--`, or `←`.
 
-## Editor
+## Code Editor
 [ACE Editor](https://ace.c9.io/) (BSD license) is used in the IDE. It features automatic highlighting and auto-suggesting for keywords, declared identifiers, numbers, and more. It saves code on your device using localStorage, so you never lose it.
 
 ### Formatting
@@ -128,7 +128,7 @@ Columns can be reordered with the arrows next to their names, or removed with th
 Flowcharts are saved the same way code files are: up to 7 charts, autosaved to your device, undo/redo-able, and renamed by pressing `return` while a file tab is focused.
 
 ## Issue Report
-Clicking the 'Report an issue' button brings you to the report page. Fill out the details (it'll automatically detect the last JavaScript error and the last error output in the console, so you don't have to paste them). Then, you have two choices. Either open a GitHub Issues form with the same info or submit it directly from the website.
+Clicking the 'Report an issue' button brings you to the report page. Fill out the details (it'll automatically include your current code or flowchart, the last JavaScript error and the last error the IDE showed, so you don't have to paste them). Then, you have two choices. Either open a GitHub Issues form with the same info or submit it directly from the website.
 If there are any issues that are not reportable using the Issue Report feature, email [ascoder1248@gmail.com](mailto:ascoder1248@gmail.com).
 
 ## License
